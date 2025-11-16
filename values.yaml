@@ -1,0 +1,33 @@
+app:
+  replicaCount: 2
+
+image:
+  repository: 797921195556.dkr.ecr.ap-northeast-2.amazonaws.com/sun-api
+  tag: "Kong-API-mwsun0303-20251116_1011"
+  pullPolicy: IfNotPresent
+
+service:
+  enabled: true
+  type: ClusterIP
+#  type: NodePort NodePort 사용 시
+  port: 80
+  targetPort: 8080
+
+hpa:
+  enabled: true
+  minReplicas: 2                      # Minimum
+  maxReplicas: 5                      # Maximum
+  targetCPUUtilizationPercentage: 60  # 60% 이상이면 Scale-Out
+
+# env:
+#  - name: SPRING_PROFILES_ACTIVE      # Active Profile
+#    value: "local"
+
+labels:
+  app: kong-api
+  tier: backend
+
+# Scheduleer
+# nodeSelector: {}
+# tolerations: []
+# affinity: {}

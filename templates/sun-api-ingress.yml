@@ -1,0 +1,36 @@
+apiVersion: networking.k8s.io/v1
+kind: Ingress 
+metadata:
+  name: sun-api-ingress
+#  namespace: kong # Kubenetes Apply로 생성할 경우 지정
+  annotations:
+    kubernetes.io/ingress.class: alb                                          # AWS ALB 사용
+    alb.ingress.kubernetes.io/load-balancer-name: sun-eks-alb                 # alb 이름
+    alb.ingress.kubernetes.io/scheme: internet-facing                         # Public ALB
+    alb.ingress.kubernetes.io/group.name: sun-eks-alb                         # Ingress Controller → 동일 그룹 Ingress
+    alb.ingress.kubernetes.io/target-group-attributes: stickiness.enabled=true,stickiness.lb_cookie.duration_seconds=600 # Ingress Sticky Session 유지 시간 600초
+    alb.ingress.kubernetes.io/target-type: ip
+    external-dns.alpha.kubernetes.io/hostname: mwsun0303.link                 # Host Domain
+    alb.ingress.kubernetes.io/listen-ports: '[{"HTTP": 80}, {"HTTPS":443}]'   # Listener
+    alb.ingress.kubernetes.io/ssl-redirect: "443"                             # HTTP 접근 시 Redirect (HTTPS) 포트 
+    alb.ingress.kubernetes.io/ssl-policy: ELBSecurityPolicy-TLS13-1-2-2021-06 # Security Config
+    alb.ingress.kubernetes.io/certificate-arn: arn:aws:acm:ap-northeast-2:797921195556:certificate/f93565d8-5631-4502-a9a3-28e66da16604 # ACM
+
+# Reverse Proxy Config
+spec:
+  defaultBackend: # 기본 경로
+    service:
+      name: sun-api-service
+      port:
+        number: 8080
+  rules:
+  - host: mwsun0303.link
+    http:
+      paths:
+      - pathType: Prefix # pro 일 경우 Prometheus Service로 라우팅
+        path: /api
+        backend:
+          service:
+            name: sun-api-service
+            port: 
+              number: 8080

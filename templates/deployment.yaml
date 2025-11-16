@@ -1,0 +1,21 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: sun-api-deployment  # Deployment Label
+  labels:
+    app: sun-api
+spec:
+  replicas: {{ .Values.app.replicaCount }}
+  selector:
+    matchLabels:
+      app: sun-api    # Pod Label과 동일
+  template:
+    metadata:
+      labels:
+        app: sun-api  # Pod Label
+    spec:
+      containers:
+        - name: sun-api
+          image: "{{ .Values.image.repository }}:{{ .Values.image.tag }}"
+          ports:
+            - containerPort: {{ .Values.service.targetPort }}
