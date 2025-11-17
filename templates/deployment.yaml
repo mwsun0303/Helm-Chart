@@ -6,6 +6,11 @@ metadata:
     app: sun-api
 spec:
   replicas: {{ .Values.app.replicaCount }}
+  strategy:
+    type: RollingUpdate
+    rollingUpdate:         # Rolling Update 도입
+      maxSurge: 1          # New Version Pod를 최대 1개 더 많이 띄움
+      maxUnavailable: 0    # 기존 Pod는 감소 수량 0개 
   selector:
     matchLabels:
       app: sun-api    # Pod Label과 동일
