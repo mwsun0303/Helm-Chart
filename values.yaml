@@ -19,6 +19,12 @@ hpa:
   maxReplicas: 5                      # Maximum
   targetCPUUtilizationPercentage: 60  # 60% 이상이면 Scale-Out
 
+readinessProbe:                       # Health Check
+  enabled: true
+  path: /health
+  initialDelaySeconds: 5
+  periodSeconds: 10
+
 # env:
 #  - name: SPRING_PROFILES_ACTIVE      # Active Profile
 #    value: "local"
