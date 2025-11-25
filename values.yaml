@@ -3,7 +3,7 @@ app:
 
 image:
   repository: 797921195556.dkr.ecr.ap-northeast-2.amazonaws.com/sun-api
-  tag: "Kong-API-mwsun0303-20251125_1308"
+  tag: "Kong-API-mwsun0303-20251125_1414"
   pullPolicy: IfNotPresent
 
 service:
